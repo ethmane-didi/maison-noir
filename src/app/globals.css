@@ -1,26 +1,356 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------ */
+/* MAISON NOIR — design tokens                                         */
+/* Source: design/figma/maison-noir-design-system.png                  */
+/* ------------------------------------------------------------------ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Palette */
+  --color-noir: #141412;
+  --color-noir-soft: #1e1d1a;
+  --color-ivory: #f4f0e8;
+  --color-ivory-deep: #ebe5d9;
+  --color-taupe: #b3a28c;
+  --color-amber: #806047;
+  /* Darker amber for small text on stone (4.6:1). */
+  --color-amber-deep: #6a4e39;
+  --color-stone: #d5d0c6;
+  --color-line: rgb(20 20 18 / 0.14);
+  --color-line-light: rgb(244 240 232 / 0.18);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Type families (wired to next/font variables in layout.tsx) */
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Fluid type scale. Display Bodoni 38–76 / body 16–17 / UI 14. */
+  --text-display: clamp(2.75rem, 1.7rem + 3.9vw, 5.25rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-headline: clamp(2.375rem, 1.8rem + 2.3vw, 3.875rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.015em;
+  --text-title: clamp(1.8125rem, 1.5rem + 1.15vw, 2.5rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.01em;
+  --text-lede: clamp(1.1875rem, 1.08rem + 0.45vw, 1.5rem);
+  --text-lede--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --text-body--line-height: 1.65;
+  --text-ui: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+  --text-ui--line-height: 1.4;
+  --text-fine: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-fine--line-height: 1.5;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.14em;
+
+  /* Motion */
+  --ease-maison: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-fade-in: fade-in 180ms var(--ease-maison) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    /* Layout: 12 columns, 24px gutters, 20 / 32 / 64px margins. */
+    --gutter: clamp(1rem, 0.75rem + 0.9vw, 1.5rem);
+    --margin: clamp(1.25rem, 4.44vw, 4rem);
+    --header-h: 4.5rem;
+    color-scheme: light;
+  }
+
+  @media (min-width: 64rem) {
+    :root {
+      --header-h: 5.25rem;
+    }
+  }
+
+  html {
+    background: var(--color-ivory);
+    color: var(--color-noir);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+
+  html[data-scroll-locked] {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    background: var(--color-ivory);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-taupe);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    user-select: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .grid-editorial {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .grid-editorial {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .grid-editorial {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-micro);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Underline that draws in from the left; no layout shift. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    padding-bottom: 2px;
+    transition: background-size 280ms var(--ease-maison);
+  }
+
+  .link-reveal {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    padding-bottom: 2px;
+    transition: background-size 280ms var(--ease-maison);
+  }
+
+  @media (hover: hover) {
+    .link-underline:hover {
+      background-size: 0% 1px;
+      background-position: 100% 100%;
+    }
+    .link-reveal:hover {
+      background-size: 100% 1px;
+      background-position: 0 100%;
+    }
+  }
+
+  .link-reveal:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Product imagery: 280ms scale 1 → 1.025 on hover only. */
+  .media-zoom img {
+    transition: transform 700ms var(--ease-maison);
+  }
+
+  @media (hover: hover) {
+    .group:hover .media-zoom img {
+      transform: scale(1.025);
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    left: var(--margin);
+    top: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--color-noir);
+    color: var(--color-ivory);
+    padding: 0.75rem 1rem;
+    font-size: var(--text-ui);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .scrim {
+    background: rgb(20 20 18 / 0.4);
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Long-form journal typography */
+  .prose-maison > * + * {
+    margin-top: 1.4em;
+  }
+  .prose-maison h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    line-height: 1.15;
+    margin-top: 2em;
+  }
+  .prose-maison blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    margin-block: 2em;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--color-amber);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Hero elements start hidden only when JavaScript has confirmed motion is
+ * welcome (html.motion-ok is set by an inline script before paint). The
+ * failsafe animation reveals them regardless if scripts never run.
+ */
+html.motion-ok [data-hero-item] {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: hero-failsafe 1ms linear 2.6s forwards;
+}
+
+html.motion-ok [data-hero-mask] {
+  clip-path: inset(100% 0 0 0);
+  animation: hero-failsafe 1ms linear 2.6s forwards;
+}
+
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Route view transitions: a short dissolve, plus a product-image morph. */
+::view-transition-old(.mn-page) {
+  animation: 180ms var(--ease-maison) both fade-out;
+}
+::view-transition-new(.mn-page) {
+  animation: 180ms var(--ease-maison) both fade-in;
+}
+::view-transition-group(.mn-morph) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-maison);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .group:hover .media-zoom img {
+    transform: none;
+  }
 }
