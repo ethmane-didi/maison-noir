@@ -19,7 +19,7 @@
   --color-line: rgb(20 20 18 / 0.14);
   --color-line-light: rgb(244 240 232 / 0.18);
 
-  /* Type families (wired to next/font variables in layout.tsx) */
+  /* Type families (self-hosted next/font/local variables, defined in src/lib/fonts.ts) */
   --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", "Times New Roman", serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
@@ -64,6 +64,29 @@
 /* ------------------------------------------------------------------ */
 /* Base                                                                */
 /* ------------------------------------------------------------------ */
+
+/*
+ * Metric-matched fallbacks shown while the web fonts load (font-display: swap) and for characters outside their
+ * Latin unicode-range, such as the link arrows. Values are the ones Google Fonts generated for these families, kept so
+ * the swap and the arrows look exactly as before self-hosting. Referenced by the `fallback` option in src/lib/fonts.ts.
+ */
+@font-face {
+  font-family: "Bodoni Moda Fallback";
+  src: local("Times New Roman");
+  ascent-override: 98.5%;
+  descent-override: 35.02%;
+  line-gap-override: 0%;
+  size-adjust: 114.22%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
 
 @layer base {
   :root {

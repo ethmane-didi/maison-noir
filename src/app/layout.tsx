@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Geist } from "next/font/google";
 import { ViewTransition } from "react";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
+import { bodoni, geist } from "@/lib/fonts";
 import { Header } from "@/components/layout/header";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { Footer } from "@/components/layout/footer";
@@ -12,20 +12,6 @@ import { StoreHydration } from "@/components/commerce/store-hydration";
 import { BagDrawer } from "@/components/commerce/bag-drawer";
 import { SearchOverlay } from "@/components/commerce/search-overlay";
 import { Notice } from "@/components/commerce/notice";
-
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-bodoni",
-  display: "swap",
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

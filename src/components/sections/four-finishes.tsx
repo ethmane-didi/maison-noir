@@ -4,28 +4,11 @@ import { FRAGRANCES } from "@/lib/products";
 import { Reveal } from "@/components/animations/reveal";
 import { SectionIndex } from "@/components/ui/section-heading";
 
-/** Campaign studies that follow the four finishes. None is captioned as a specific fragrance. */
-const campaign = {
-  wide: {
-    src: "/images/finishes/campaign-resin-basalt.jpg",
-    alt: "A clear square flacon of amber juice holding dark resin stones, standing on basalt between dry grasses",
-    caption: "Resin held in amber, on basalt.",
-  },
-  pair: [
-    {
-      src: "/images/finishes/campaign-clear-cold-light.jpg",
-      alt: "A clear square flacon with a black cap on dark volcanic rock, lit by a cold shaft of light and smoke",
-      caption: "Clear glass, cold light.",
-      position: "object-[85%_50%]",
-    },
-    {
-      // Same file as the homepage hero, shown unmirrored; a higher-resolution replacement updates both.
-      src: "/images/editorial/campaign-flacon-stone.jpg",
-      alt: "A square amber flacon with a faceted black cap on a slab of dark stone, smoke drifting beside it",
-      caption: "Smoked stone and resin.",
-      position: "object-[30%_50%]",
-    },
-  ],
+/** A wide campaign study that closes the four finishes. Not captioned as a specific fragrance. */
+const study = {
+  src: "/images/finishes/campaign-resin-basalt.jpg",
+  alt: "A clear square flacon of amber juice holding dark resin stones, standing on basalt between dry grasses",
+  caption: "Resin held in amber, on basalt.",
 };
 
 /**
@@ -79,20 +62,10 @@ export function FourFinishes() {
         <div className="mt-16 lg:mt-28">
           <figure>
             <div className="relative aspect-[16/9] overflow-hidden bg-noir-soft lg:aspect-[21/9]">
-              <Image src={campaign.wide.src} alt={campaign.wide.alt} fill sizes="(min-width: 1440px) 1312px, 100vw" quality={85} className="object-cover" />
+              <Image src={study.src} alt={study.alt} fill sizes="(min-width: 1440px) 1312px, 100vw" quality={85} className="object-cover" />
             </div>
-            <figcaption className="mt-3 text-fine text-ivory/60">{campaign.wide.caption}</figcaption>
+            <figcaption className="mt-3 text-fine text-ivory/60">{study.caption}</figcaption>
           </figure>
-          <div className="mt-10 grid gap-x-[var(--gutter)] gap-y-10 md:grid-cols-2">
-            {campaign.pair.map((item) => (
-              <figure key={item.src}>
-                <div className="relative aspect-[4/3] overflow-hidden bg-noir-soft">
-                  <Image src={item.src} alt={item.alt} fill sizes="(min-width: 768px) 46vw, 100vw" quality={85} className={`object-cover ${item.position}`} />
-                </div>
-                <figcaption className="mt-3 text-fine text-ivory/60">{item.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </div>
     </section>

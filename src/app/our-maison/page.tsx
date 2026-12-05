@@ -25,6 +25,7 @@ const studies = [
   { src: "/images/editorial/black-amber-resin.jpg", w: 1229, h: 1692, alt: "A shard of amber resin glowing on dark paper", caption: "Amber resin, lit from below." },
   { src: "/images/editorial/amber-light-refraction.jpg", w: 1400, h: 840, alt: "Light passing through amber glass, scattering in streaks across a dark surface", caption: "Light through amber glass." },
   { src: "/images/editorial/wild-botanical.jpg", w: 1155, h: 1185, alt: "A stem of wild umbellifer against a deep forest-green ground", caption: "Wild umbellifer, after rain." },
+  { src: "/images/finishes/campaign-clear-cold-light.jpg", w: 1200, h: 675, alt: "A clear square flacon with a black cap on dark volcanic rock, lit by a cold shaft of light and smoke", caption: "Clear glass, cold light." },
   { src: "/images/editorial/paper-trail.jpg", w: 444, h: 555, alt: "A single ribbon of white paper curving down into soft light", caption: "Paper, folded into light." },
 ];
 

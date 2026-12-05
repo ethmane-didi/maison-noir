@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { SignatureCollection } from "@/components/sections/signature-collection";
 import { FeaturedFragrance } from "@/components/sections/featured-fragrance";
-import { ArtOfFragrance } from "@/components/sections/art-of-fragrance";
+import { Ritual } from "@/components/sections/ritual";
 import { FourFinishes } from "@/components/sections/four-finishes";
 import { DiscoverySet } from "@/components/sections/discovery-set";
 import { FinderBand } from "@/components/sections/finder-band";
@@ -29,7 +29,7 @@ export default function HomePage() {
       <Hero />
       <SignatureCollection />
       <FeaturedFragrance />
-      <ArtOfFragrance />
+      <Ritual />
       <FourFinishes />
       <DiscoverySet />
       <JournalPreview />

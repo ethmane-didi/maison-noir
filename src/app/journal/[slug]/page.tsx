@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -79,7 +80,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
 
       <div className="shell mt-12 lg:mt-16">
         <div className="relative mx-auto aspect-[16/9] max-w-6xl overflow-hidden bg-noir">
-          <Image src={article.image.src} alt={article.image.alt} fill preload sizes="(min-width: 1440px) 1152px, 100vw" className="object-cover" />
+          <Image src={article.image.src} alt={article.image.alt} fill preload sizes="(min-width: 1440px) 1152px, 100vw" className={cn("object-cover", article.image.position)} />
         </div>
       </div>
 

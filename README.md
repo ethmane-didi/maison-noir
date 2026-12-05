@@ -21,7 +21,7 @@ and wishlist, search, a fragrance consultation and a demonstration checkout.
 | Motion | GSAP 3 with ScrollTrigger and `@gsap/react`, Lenis smooth scrolling, React `<ViewTransition>` |
 | State | Zustand 5 with `persist` (localStorage) |
 | Icons | Lucide React (sparingly) |
-| Fonts & images | `next/font` (Bodoni Moda, Geist) and `next/image` (AVIF/WebP) |
+| Fonts & images | Self-hosted Bodoni Moda and Geist through `next/font/local`; `next/image` (AVIF/WebP) |
 | Hosting target | Vercel |
 
 No backend, database or payment provider is involved.
@@ -46,7 +46,7 @@ npm run build && npm start
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Campaign hero, signature collection, featured fragrance, the art of fragrance, the four finishes, discovery set, journal, consultation invitation |
+| `/` | Campaign hero, signature collection, featured fragrance, the ritual (human campaign: "Some things are felt, not spoken."), the four finishes, discovery set, journal, consultation invitation |
 | `/collection` | Product grid with scent-family and price filters and sorting, all held in URL search parameters (`?family=amber,woody&price=100-140&sort=price-asc`) |
 | `/products/[slug]` | `noir-absolu`, `ambre-sacre`, `blanc-silence`, `foret-mystique`, `discovery-set`: gallery, size, quantity, add to bag, wishlist, notes, ingredients, delivery and returns, related fragrances |
 | `/fragrance-finder` | Four-question consultation with a deterministic, explained recommendation |
@@ -64,9 +64,10 @@ Unknown product and journal slugs return a genuine `404`. See [Proxy](#productio
 ```text
 src/
   app/                 Routes, metadata routes, not-found, global styles
+  assets/fonts/        Self-hosted font files and their licences (see Fonts)
   components/
     layout/            Header, mobile menu, footer, newsletter
-    sections/          Homepage sections (hero, collection, featured, art, discovery, journal, finder band)
+    sections/          Homepage sections (hero, collection, featured, ritual, finishes, discovery, journal, finder band)
     product/           Product card, gallery, purchase panel, notes reveal
     commerce/          Bag drawer and page, bag lines and totals, search overlay, wishlist, collection view,
                        checkout flow, fragrance finder, notices, empty states, store hydration
@@ -75,7 +76,7 @@ src/
   hooks/               useDialog, useHydrated, useResolvedBag, useReducedMotion
   stores/              bag, wishlist (persisted); ui (transient: panels and notices)
   lib/                 products (catalogue and search), pricing, collection filters, finder, journal,
-                       site config, gsap registration, scroll lock
+                       site config, gsap registration, scroll lock, fonts (next/font/local), og-fonts
   proxy.ts             404 for unknown product and journal slugs
 public/images/         Photography: products/ and editorial/ (used by pages), source/ (renamed originals)
 design/                Figma reference, preserved source photography, PHOTOGRAPHY.md
@@ -161,6 +162,52 @@ off.
   named buttons and live values.
 - Bag changes, filter counts and notices are announced through live regions.
 - Colour pairs were chosen for WCAG AA contrast. Touch targets are at least 44 px.
+
+## Fonts
+
+The site does not load anything from Google Fonts, at build time or in the browser. Both families are stored in the
+repository and served from the site's own origin by `next/font/local`.
+
+```text
+src/assets/fonts/
+  bodoni-moda/
+    BodoniModa-Variable.woff2          roman, wght 400–900, opsz 6–96      (site)
+    BodoniModa-Italic-Variable.woff2   italic, wght 400–900, opsz 6–96     (site)
+    BodoniModa-Display-Regular.ttf     static 400, opsz 80                 (Open Graph image)
+    BodoniModa-Text-Regular.ttf        static 400, opsz 30                 (Open Graph wordmark, Apple icon)
+    OFL.txt
+  geist/
+    Geist-Variable.woff2               wght 100–900                        (site)
+    Geist-Regular.ttf                  static 400                          (Open Graph image)
+    OFL.txt
+```
+
+- **Source.** The official builds published in the [google/fonts](https://github.com/google/fonts) repository
+  (`ofl/bodonimoda`, `ofl/geist`): Bodoni Moda 2.005 and Geist 1.800. These are the exact versions Google Fonts was
+  serving before the migration, so the glyphs, spacing and metrics are unchanged.
+- **Preparation.** Subset with fontTools to Google's "latin" range: all of French (é è ê à ç œ « » ’ …), € and
+  typographic punctuation. OpenType features actually used are kept (kerning, ligatures, fractions, tabular figures);
+  hinting and unused stylistic sets are dropped, glyph names are kept. Total for the three WOFF2 files: 133 KB.
+  The static TrueType files exist only because `next/og` (Satori) can read neither WOFF2 nor variable fonts.
+- **Configuration.** `src/lib/fonts.ts` defines both families once, with `display: "swap"`. The root layout applies
+  them to `<html>`, so all three WOFF2 files are preloaded on every route. They expose `--font-bodoni` and
+  `--font-geist`, which feed the `--font-display` and `--font-sans` tokens in `globals.css`. Each face declares the same
+  `unicode-range` Google used, so the link arrows (→ ↗ ←) still come from the fallback stack, as before.
+- **Fallbacks.** `globals.css` declares `Bodoni Moda Fallback` (Times New Roman) and `Geist Fallback` (Arial) with the
+  size and ascent overrides Google Fonts generated for these families, which keeps layout shift during the swap at
+  the previous level. (next/font/local's own computed fallbacks are turned off because their values differ slightly.)
+- **Open Graph and icons.** `src/lib/og-fonts.ts` reads the static TrueType files from disk, so the generated share
+  image and Apple icon are set in Bodoni Moda and Geist as well.
+- **Verification.** Before/after screenshots of seven routes at 1440 and 390 px, the search, bag and menu dialogs, and
+  a specimen of accented French, punctuation, figures and € are pixel-identical. A production build succeeds with
+  outbound network access blocked.
+
+**Licence.** Both families are under the [SIL Open Font License 1.1](https://openfontlicense.org), copied unchanged
+beside the files (`OFL.txt`). Bodoni Moda: Copyright 2020 The Bodoni Moda Project Authors
+(github.com/indestructible-type/Bodoni). Geist: Copyright 2024 The Geist Project Authors (github.com/vercel/geist-font).
+Neither declares a Reserved Font Name, so subsetting and format conversion under the original names is permitted. The
+OFL allows bundling and redistributing the fonts with the site; the fonts themselves may not be sold on their own, and
+modified versions must remain under the OFL.
 
 ## Production notes
 

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { ARTICLES, formatArticleDate } from "@/lib/journal";
 import { Reveal } from "@/components/animations/reveal";
@@ -26,7 +27,7 @@ export function JournalPreview() {
       <div className="grid-editorial mt-10 gap-y-12 lg:mt-14">
         <article className="group relative col-span-4 md:col-span-8 lg:col-span-7">
           <div className="media-zoom relative aspect-[5/3] overflow-hidden bg-noir">
-            <Image src={lead.image.src} alt={lead.image.alt} fill sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover" />
+            <Image src={lead.image.src} alt={lead.image.alt} fill sizes="(min-width: 1024px) 56vw, 100vw" className={cn("object-cover", lead.image.position)} />
           </div>
           <p className="eyebrow mt-5 text-amber">
             {lead.category} · {lead.readingTime}
@@ -44,7 +45,7 @@ export function JournalPreview() {
             <li key={a.slug} className="border-b border-line first:border-t lg:first:border-t-0">
               <article className="group relative grid grid-cols-[5.5rem_1fr] gap-5 py-5 lg:first:pt-0">
                 <div className="media-zoom relative aspect-[4/5] overflow-hidden bg-stone">
-                  <Image src={a.image.src} alt="" fill sizes="88px" className="object-cover" />
+                  <Image src={a.image.src} alt="" fill sizes="88px" className={cn("object-cover", a.image.position)} />
                 </div>
                 <div>
                   <p className="eyebrow text-amber">{a.category}</p>

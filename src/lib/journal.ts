@@ -11,7 +11,8 @@ export type JournalArticle = {
   readingTime: string;
   /** ISO date. */
   date: string;
-  image: { src: string; alt: string; width: number; height: number };
+  /** `position` is a Tailwind object-position class that keeps faces in frame when the image is cropped. */
+  image: { src: string; alt: string; width: number; height: number; position?: string };
   relatedProduct?: string;
   body: JournalBlock[];
 };
@@ -26,10 +27,11 @@ export const ARTICLES: JournalArticle[] = [
     readingTime: "6 min read",
     date: "2026-10-14",
     image: {
-      src: "/images/editorial/amber-light-refraction.jpg",
-      alt: "A beam of warm amber light refracting across a dark surface",
-      width: 1400,
-      height: 840,
+      src: "/images/campaign/memory-couple.jpg",
+      alt: "In black and white, a woman with her eyes closed mists fragrance at her throat as a man leans in behind her",
+      width: 1200,
+      height: 1000,
+      position: "object-[50%_28%]",
     },
     relatedProduct: "noir-absolu",
     body: [
@@ -132,10 +134,11 @@ export const ARTICLES: JournalArticle[] = [
     readingTime: "3 min read",
     date: "2026-05-30",
     image: {
-      src: "/images/editorial/travertine-shadow.jpg",
-      alt: "Leaf shadows moving across a travertine surface",
-      width: 480,
-      height: 742,
+      src: "/images/campaign/memory-portrait.jpg",
+      alt: "In black and white, a woman with her eyes closed holds a crystal flacon close to her face",
+      width: 832,
+      height: 1248,
+      position: "object-[50%_38%]",
     },
     relatedProduct: "blanc-silence",
     body: [

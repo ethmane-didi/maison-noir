@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { ARTICLES, formatArticleDate } from "@/lib/journal";
 import { Reveal } from "@/components/animations/reveal";
@@ -23,7 +24,7 @@ export default function JournalPage() {
 
       <article className="group relative mt-10 grid-editorial gap-y-6 lg:mt-14">
         <div className="media-zoom relative col-span-4 aspect-[2/1] overflow-hidden bg-noir md:col-span-8 lg:col-span-8">
-          <Image src={lead.image.src} alt={lead.image.alt} fill preload sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
+          <Image src={lead.image.src} alt={lead.image.alt} fill preload sizes="(min-width: 1024px) 66vw, 100vw" className={cn("object-cover", lead.image.position)} />
         </div>
         <div className="col-span-4 flex flex-col justify-end md:col-span-8 lg:col-span-4">
           <p className="eyebrow text-amber">
@@ -46,7 +47,7 @@ export default function JournalPage() {
           <li key={a.slug} data-reveal className={i === 1 ? "md:mt-16" : undefined}>
             <article className="group relative">
               <div className="media-zoom relative aspect-[4/5] overflow-hidden bg-stone">
-                <Image src={a.image.src} alt={a.image.alt} fill sizes="(min-width: 768px) 32vw, 100vw" className="object-cover" />
+                <Image src={a.image.src} alt={a.image.alt} fill sizes="(min-width: 768px) 32vw, 100vw" className={cn("object-cover", a.image.position)} />
               </div>
               <p className="eyebrow mt-5 text-amber">
                 {a.category} · {a.readingTime}
