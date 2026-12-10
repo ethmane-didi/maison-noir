@@ -111,7 +111,9 @@ export function ProductGallery({ slug, name, images }: Props) {
               }}
               className={cn(
                 "relative aspect-square w-[4.5rem] shrink-0 overflow-hidden bg-stone transition-opacity duration-300 md:w-full",
-                index === active ? "opacity-100 outline outline-1 outline-offset-2 outline-noir" : "opacity-60 hover:opacity-100",
+                index === active
+                  ? "opacity-100 outline outline-1 outline-offset-2 outline-noir focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber"
+                  : "opacity-60 hover:opacity-100",
               )}
             >
               <span className="sr-only">Show image {index + 1}: {image.alt}</span>

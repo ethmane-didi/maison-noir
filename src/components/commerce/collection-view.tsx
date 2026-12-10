@@ -124,7 +124,7 @@ export function CollectionView() {
         id="collection-sort"
         value={state.sort}
         onChange={(e) => update({ sort: e.target.value as SortKey })}
-        className="h-11 w-full appearance-none border border-noir/20 bg-transparent pl-4 pr-10 text-ui hover:border-noir/70"
+        className="h-11 w-full appearance-none border border-noir/50 bg-transparent pl-4 pr-10 text-ui hover:border-noir/70"
       >
         {SORTS.map((s) => (
           <option key={s.id} value={s.id}>
@@ -165,7 +165,7 @@ export function CollectionView() {
       </div>
 
       {/* Mobile / tablet filter bar */}
-      <div className="sticky top-[var(--header-h)] z-30 -mx-[var(--margin)] flex items-center justify-between gap-3 border-y border-line bg-ivory/95 px-[var(--margin)] py-3 backdrop-blur-sm lg:hidden">
+      <div data-sticky-filters className="sticky top-[var(--header-h)] z-30 -mx-[var(--margin)] flex items-center justify-between gap-3 border-y border-line bg-ivory/95 px-[var(--margin)] py-3 backdrop-blur-sm lg:hidden">
         <Button variant="outline" size="sm" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog">
           <SlidersHorizontal aria-hidden="true" size={15} strokeWidth={1.25} />
           Filter{activeCount ? ` (${activeCount})` : ""}

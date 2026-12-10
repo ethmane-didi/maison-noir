@@ -17,7 +17,7 @@ export function BagDrawer() {
   const panel = useUi((s) => s.panel);
   const close = useUi((s) => s.close);
   const pathname = usePathname();
-  const { lines, count } = useResolvedBag();
+  const { lines, unavailable, count } = useResolvedBag();
   const totals = totalsFor(lines);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export function BagDrawer() {
         </button>
       </div>
 
-      {lines.length === 0 ? (
+      {lines.length === 0 && unavailable.length === 0 ? (
         <div className="flex flex-1 flex-col px-6 py-8 sm:px-8">
           <EmptyState
             title="A little space for possibility."
@@ -54,28 +54,39 @@ export function BagDrawer() {
         </div>
       ) : (
         <>
-          <div className="px-6 pt-6 sm:px-8">
-            <FreeShippingProgress subtotal={totals.subtotal} />
-          </div>
+          {lines.length > 0 ? (
+            <div className="px-6 pt-6 sm:px-8">
+              <FreeShippingProgress subtotal={totals.subtotal} />
+            </div>
+          ) : null}
           <div className="flex-1 px-6 py-6 sm:px-8">
-            <BagLines lines={lines} onNavigate={close} />
+            <BagLines lines={lines} unavailable={unavailable} onNavigate={close} />
           </div>
-          <div className="sticky bottom-0 border-t border-line bg-ivory px-6 pb-6 pt-5 sm:px-8">
-            <TotalsTable totals={totals} />
-            <div className="mt-5 flex flex-col gap-2">
-              <ButtonLink href="/checkout" size="lg" onClick={close}>
-                Proceed to checkout
-              </ButtonLink>
-              <div className="flex items-center justify-between pt-2 text-ui">
-                <Button variant="ghost" size="sm" className="-ml-0 h-10 px-0" onClick={close}>
-                  <span className="link-underline">Continue shopping</span>
-                </Button>
-                <Link href="/bag" onClick={close} className="link-underline">
-                  View full bag
-                </Link>
+          {lines.length > 0 ? (
+            <div className="sticky bottom-0 border-t border-line bg-ivory px-6 pb-6 pt-5 sm:px-8">
+              <TotalsTable totals={totals} />
+              <div className="mt-5 flex flex-col gap-2">
+                <ButtonLink href="/checkout" size="lg" onClick={close}>
+                  Proceed to checkout
+                </ButtonLink>
+                <div className="flex items-center justify-between pt-2 text-ui">
+                  <Button variant="ghost" size="sm" className="-ml-0 h-10 px-0" onClick={close}>
+                    <span className="link-underline">Continue shopping</span>
+                  </Button>
+                  <Link href="/bag" onClick={close} className="link-underline">
+                    View full bag
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          ) : (
+            // Only sold-out items: nothing to pay for, so no totals or checkout.
+            <div className="sticky bottom-0 border-t border-line bg-ivory px-6 pb-6 pt-5 sm:px-8">
+              <ButtonLink href="/collection" onClick={close} className="w-full" size="lg">
+                Explore the collection
+              </ButtonLink>
+            </div>
+          )}
         </>
       )}
     </Sheet>

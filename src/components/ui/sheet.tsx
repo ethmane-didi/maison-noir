@@ -48,6 +48,9 @@ export function Sheet({ open, onClose, side = "right", labelledBy, className, ch
   useGSAP(
     () => {
       if (!visible) return;
+      // Reopening mid-close (or closing mid-open) must cancel the running tweens, otherwise
+      // the stale close tween's onComplete hides a sheet that is open again.
+      gsap.killTweensOf([scrim.current, panel.current]);
       const duration = prefersReducedMotion() ? 0 : MOTION.drawer;
       if (open) {
         gsap.fromTo(scrim.current, { autoAlpha: 0 }, { autoAlpha: 1, duration, ease: "power1.out" });

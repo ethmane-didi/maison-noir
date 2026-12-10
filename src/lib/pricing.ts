@@ -77,6 +77,14 @@ export type ResolvedLine = {
   lineTotal: number;
 };
 
+/** A stored variant that cannot be bought right now. Shown in the bag, never priced or submitted. */
+export type UnavailableLine = {
+  key: string;
+  product: Product;
+  size: ProductSize;
+  quantity: number;
+};
+
 export type BagIssue = {
   key: string;
   message: string;
@@ -85,10 +93,16 @@ export type BagIssue = {
 /**
  * Re-resolve stored bag entries against the live catalogue. Prices are
  * never trusted from storage: unknown products are dropped, sold-out
- * variants are reported and quantities are clamped.
+ * variants are returned as unpriced `unavailable` lines (and reported) and
+ * quantities are clamped. Only `lines` are payable.
  */
-export function resolveBag(entries: BagEntry[]): { lines: ResolvedLine[]; issues: BagIssue[] } {
+export function resolveBag(entries: BagEntry[]): {
+  lines: ResolvedLine[];
+  unavailable: UnavailableLine[];
+  issues: BagIssue[];
+} {
   const lines: ResolvedLine[] = [];
+  const unavailable: UnavailableLine[] = [];
   const issues: BagIssue[] = [];
 
   for (const entry of entries) {
@@ -100,6 +114,7 @@ export function resolveBag(entries: BagEntry[]): { lines: ResolvedLine[]; issues
       continue;
     }
     if (size.availability === "sold_out") {
+      unavailable.push({ key, product, size, quantity: clampQuantity(entry.quantity) });
       issues.push({
         key,
         message: `${product.name} ${size.label} is currently sold out and cannot be included.`,
@@ -116,7 +131,35 @@ export function resolveBag(entries: BagEntry[]): { lines: ResolvedLine[]; issues
       lineTotal: size.price * quantity,
     });
   }
-  return { lines, issues };
+  return { lines, unavailable, issues };
+}
+
+/**
+ * Validate bag entries read back from storage, which may be stale, corrupt or
+ * hand-edited. Malformed entries and products or sizes that no longer exist are
+ * dropped, legacy slug references become ids, quantities are clamped and
+ * duplicate variants are merged. Sold-out variants are kept: they are reported
+ * by resolveBag and return once restocked.
+ */
+export function sanitizeEntries(value: unknown): BagEntry[] {
+  if (!Array.isArray(value)) return [];
+  const merged = new Map<string, BagEntry>();
+  for (const raw of value) {
+    if (!raw || typeof raw !== "object") continue;
+    const { productId, sizeId, quantity } = raw as Record<string, unknown>;
+    if (typeof productId !== "string" || typeof sizeId !== "string") continue;
+    const product = getProductByIdSafe(productId);
+    if (!product || !getSize(product, sizeId)) continue;
+    const key = variantKey(product.id, sizeId);
+    const amount = clampQuantity(typeof quantity === "number" ? quantity : Number.NaN);
+    const existing = merged.get(key);
+    merged.set(key, {
+      productId: product.id,
+      sizeId,
+      quantity: existing ? Math.min(MAX_QUANTITY, existing.quantity + amount) : amount,
+    });
+  }
+  return [...merged.values()];
 }
 
 /** Accept slugs as well as ids so older stored bags still resolve. */
@@ -139,24 +182,15 @@ export function shippingFor(subtotal: number, optionId: DeliveryOptionId = "stan
   return option.price;
 }
 
+/** VAT is included in all prices. */
 export type Totals = {
   subtotal: number;
   shipping: number;
   total: number;
-  /** VAT is included in all prices; shown for transparency only. */
-  includedVat: number;
 };
-
-export const VAT_RATE = 0.2;
 
 export function totalsFor(lines: ResolvedLine[], optionId: DeliveryOptionId = "standard"): Totals {
   const subtotal = subtotalOf(lines);
   const shipping = shippingFor(subtotal, optionId);
-  const total = subtotal + shipping;
-  const includedVat = Math.round((total - total / (1 + VAT_RATE)) * 100) / 100;
-  return { subtotal, shipping, total, includedVat };
-}
-
-export function formatVat(amount: number): string {
-  return new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(amount);
+  return { subtotal, shipping, total: subtotal + shipping };
 }

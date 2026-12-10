@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { AVAILABILITY_LABEL, type Product } from "@/lib/products";
 import { formatPrice, FREE_SHIPPING_THRESHOLD } from "@/lib/pricing";
-import { useBag } from "@/stores/bag";
-import { useUi } from "@/stores/ui";
+import { useAddToBag } from "@/hooks/use-add-to-bag";
 import { Button } from "@/components/ui/button";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { WishlistButton } from "@/components/commerce/wishlist-button";
@@ -18,8 +17,7 @@ export function PurchasePanel({ product }: { product: Product }) {
     product.sizes[0];
   const [sizeId, setSizeId] = useState(initial.id);
   const [quantity, setQuantity] = useState(1);
-  const add = useBag((s) => s.add);
-  const notify = useUi((s) => s.notify);
+  const addToBag = useAddToBag();
 
   const size = product.sizes.find((s) => s.id === sizeId) ?? initial;
   const soldOut = size.availability === "sold_out";
@@ -27,8 +25,7 @@ export function PurchasePanel({ product }: { product: Product }) {
 
   const onAdd = () => {
     if (soldOut) return;
-    add(product.id, size.id, quantity);
-    notify({ kind: "bag", productId: product.id, sizeId: size.id, quantity });
+    addToBag(product, size, quantity);
     setQuantity(1);
   };
 
@@ -56,8 +53,8 @@ export function PurchasePanel({ product }: { product: Product }) {
                     "relative flex h-[3.25rem] cursor-pointer flex-col justify-center border px-4 text-ui transition-colors duration-200",
                     "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-amber",
                     selected ? "border-noir bg-noir text-ivory" : "border-noir/20 hover:border-noir/60",
-                    unavailable && "cursor-not-allowed text-noir/45 line-through decoration-noir/40",
-                    unavailable && selected && "bg-stone text-noir/60",
+                    unavailable && "cursor-not-allowed text-noir/65 line-through decoration-noir/40",
+                    unavailable && selected && "bg-stone text-noir/65",
                   )}
                 >
                   <input
@@ -70,7 +67,7 @@ export function PurchasePanel({ product }: { product: Product }) {
                     aria-describedby={unavailable ? `${product.slug}-${option.id}-status` : undefined}
                   />
                   <span>{option.label}</span>
-                  <span className={cn("text-fine tabular-nums", selected ? "text-ivory/70" : "text-noir/60")}>
+                  <span className={cn("text-fine tabular-nums", selected && !unavailable ? "text-ivory/70" : "text-noir/65")}>
                     {formatPrice(option.price)}
                   </span>
                   {unavailable ? (

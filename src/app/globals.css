@@ -106,9 +106,18 @@
   html {
     background: var(--color-ivory);
     color: var(--color-noir);
+    /* Keep keyboard focus and in-page targets clear of the fixed header (WCAG 2.4.11). */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scrollbar-gutter: stable;
+  }
+
+  /* Below lg the collection adds a sticky filter bar (~4.4rem) under the header. */
+  @media (width < 64rem) {
+    html:has([data-sticky-filters]) {
+      scroll-padding-top: calc(var(--header-h) + 5.5rem);
+    }
   }
 
   html[data-scroll-locked] {

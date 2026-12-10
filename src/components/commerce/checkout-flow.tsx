@@ -11,6 +11,7 @@ import {
   resolveBag,
   totalsFor,
   type DeliveryOptionId,
+  type BagEntry,
   type ResolvedLine,
   type Totals,
 } from "@/lib/pricing";
@@ -111,9 +112,16 @@ type Confirmation = {
  * nothing is persisted, transmitted or logged, and everything is discarded
  * once the confirmation is shown.
  */
+function payableSignature(lines: ResolvedLine[]): string {
+  return lines.map((l) => `${l.key}×${l.quantity}@${l.unitPrice}`).join("|");
+}
+
+function toEntries(lines: { product: { id: string }; size: { id: string }; quantity: number }[]): BagEntry[] {
+  return lines.map((l) => ({ productId: l.product.id, sizeId: l.size.id, quantity: l.quantity }));
+}
+
 export function CheckoutFlow() {
   const { hydrated, lines, issues } = useResolvedBag();
-  const clear = useBag((s) => s.clear);
   const replace = useBag((s) => s.replace);
   const [step, setStep] = useState<Step>("contact");
   const [details, setDetails] = useState<Details>(EMPTY);
@@ -185,11 +193,16 @@ export function CheckoutFlow() {
       setRevalidation("Your bag is now empty, so there is nothing to confirm.");
       return;
     }
-    if (fresh.issues.length || freshTotals.total !== totals.total) {
-      // Keep only valid, current lines and ask for a second look.
-      replace(fresh.lines.map((l) => ({ productId: l.product.id, sizeId: l.size.id, quantity: l.quantity })));
+    // Sold-out items are never submitted, so they are only a change if the payable lines differ
+    // from what the customer reviewed (a variant sold out, a quantity or price changed).
+    const changed = payableSignature(fresh.lines) !== payableSignature(lines) || freshTotals.total !== totals.total;
+    if (changed) {
+      // Keep the current payable lines, plus sold-out ones so they stay visible in the bag.
+      replace(toEntries([...fresh.lines, ...fresh.unavailable]));
+      // Mention only a problem that arose since the review, not a sold-out item already shown.
+      const newIssue = fresh.issues.find((i) => !issues.some((seen) => seen.key === i.key));
       setRevalidation(
-        `Your bag changed while you were checking out${fresh.issues.length ? `: ${fresh.issues[0].message}` : "."} Please review the updated total of ${formatPrice(freshTotals.total)}.`,
+        `Your bag changed while you were checking out${newIssue ? `: ${newIssue.message}` : "."} Please review the updated total of ${formatPrice(freshTotals.total)}.`,
       );
       return;
     }
@@ -200,7 +213,8 @@ export function CheckoutFlow() {
       totals: freshTotals,
       delivery,
     });
-    clear();
+    // Only payable lines were ordered; sold-out items stay in the bag for later.
+    replace(toEntries(fresh.unavailable));
     // Discard personal details immediately.
     setDetails(EMPTY);
     setConsent(false);
@@ -243,7 +257,7 @@ export function CheckoutFlow() {
             <li
               key={s.id}
               aria-current={s.id === step ? "step" : undefined}
-              className={cn("flex items-center gap-2", i > stepIndex ? "text-noir/45" : "text-noir")}
+              className={cn("flex items-center gap-2", i > stepIndex ? "text-noir/65" : "text-noir")}
             >
               <span className={cn("font-display italic", s.id === step && "text-amber")}>0{i + 1}</span>
               {i < stepIndex ? (
@@ -301,7 +315,7 @@ export function CheckoutFlow() {
                     autoComplete="country-name"
                     value={details.country}
                     onChange={(e) => set("country")(e.target.value)}
-                    className="h-12 border border-noir/25 bg-transparent px-4 text-ui focus:border-amber"
+                    className="h-12 border border-noir/50 bg-transparent px-4 text-ui focus:border-amber"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c}>{c}</option>

@@ -227,8 +227,8 @@ modified versions must remain under the OFL.
 Product photography currently comes from crops of the design board. It has the correct art direction but
 only 292–344 px of resolution, so it looks soft on high-density screens. Editorial images come from the
 supplied photographs. Several of those contain third-party brand marks in the full frame, so only label-free
-crops are used on pages. The renamed originals are kept in `design/photography/source/`, with copies in
-`public/images/source/`.
+crops are used on pages. The renamed originals are kept in `design/photography/source/` only; they are not
+published under `public/`.
 
 See **[`design/PHOTOGRAPHY.md`](design/PHOTOGRAPHY.md)** for every required image: exact path, page and
 section, composition, dimensions, ratio, lighting and priority. Usage rights for the supplied photographs must

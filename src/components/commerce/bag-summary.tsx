@@ -32,7 +32,7 @@ export function TotalsTable({ totals, shippingLabel = "Standard delivery" }: { t
         <dt className="text-base">Total</dt>
         <dd className="font-display text-[1.5rem] tabular-nums">{formatPrice(totals.total)}</dd>
       </div>
-      <p className="text-fine text-noir/55">Prices include VAT. Illustrative totals only.</p>
+      <p className="text-fine text-noir/65">Prices include VAT. Illustrative totals only.</p>
     </dl>
   );
 }

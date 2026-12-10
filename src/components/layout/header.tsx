@@ -4,11 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { primaryNav } from "@/lib/site";
-import { useBag } from "@/stores/bag";
 import { useWishlist } from "@/stores/wishlist";
 import { useUi } from "@/stores/ui";
 import { useHydrated } from "@/hooks/use-hydrated";
-import { itemCountOf } from "@/lib/pricing";
+import { useResolvedBag } from "@/hooks/use-resolved-bag";
 import { Wordmark } from "@/components/ui/wordmark";
 import { cn } from "@/lib/cn";
 
@@ -20,7 +19,8 @@ export function Header() {
   const immersive = IMMERSIVE_ROUTES.has(pathname);
   const [scrolled, setScrolled] = useState(false);
   const hydrated = useHydrated();
-  const bagCount = useBag((s) => itemCountOf(s.entries));
+  // Resolved lines, not raw entries: the count must match what the bag drawer shows.
+  const { count: bagCount } = useResolvedBag();
   const wishCount = useWishlist((s) => s.slugs.length);
   const open = useUi((s) => s.open);
   const panel = useUi((s) => s.panel);
@@ -116,6 +116,7 @@ export function Header() {
             type="button"
             className="link-reveal h-11 whitespace-nowrap text-ui"
             aria-haspopup="dialog"
+            data-bag-trigger
             aria-label={`Shopping bag, ${bag} ${bag === 1 ? "item" : "items"}`}
             onClick={() => open("bag")}
           >

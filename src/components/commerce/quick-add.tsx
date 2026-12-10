@@ -1,7 +1,6 @@
 "use client";
 
-import { useBag } from "@/stores/bag";
-import { useUi } from "@/stores/ui";
+import { useAddToBag } from "@/hooks/use-add-to-bag";
 import { getDefaultSize, type Product } from "@/lib/products";
 import { formatPrice } from "@/lib/pricing";
 import { cn } from "@/lib/cn";
@@ -18,8 +17,7 @@ export function QuickAdd({
   label?: string;
   variant?: "text" | "bar";
 }) {
-  const add = useBag((s) => s.add);
-  const notify = useUi((s) => s.notify);
+  const addToBag = useAddToBag();
   const size = getDefaultSize(product);
   const soldOut = size.availability === "sold_out";
 
@@ -27,10 +25,7 @@ export function QuickAdd({
     <button
       type="button"
       disabled={soldOut}
-      onClick={() => {
-        add(product.id, size.id, 1);
-        notify({ kind: "bag", productId: product.id, sizeId: size.id, quantity: 1 });
-      }}
+      onClick={() => addToBag(product, size)}
       className={cn(
         variant === "bar"
           ? "flex h-12 w-full items-center justify-between bg-noir/90 px-4 text-ui text-ivory backdrop-blur-sm transition-colors hover:bg-noir disabled:bg-noir/60"

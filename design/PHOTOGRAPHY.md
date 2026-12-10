@@ -170,7 +170,7 @@ tuned with focal points, so keep the subject where the composition notes say.
 | `public/images/editorial/travertine-shadow.jpg` | Blanc Silence gallery, Our Maison studio gallery | Leaf shadows on travertine with a wooden cap | 480 × 742 | ≈ 0.65 | Supplied · check rights, **low-res** (crop of `travertine-shadow-flacon.jpeg`) | P2 |
 | `public/images/editorial/wild-botanical.jpg` | Forêt Mystique gallery & story, "After the rain" article (lead story in the homepage journal) | Wild umbellifer stem on deep forest green | 1155 × 1185 ✓ | ≈ 1:1 | Supplied · check rights (crop of `green-botanical-flacon.jpeg`) | — |
 | `public/images/editorial/paper-trail.jpg` | Blanc Silence story (4:5), 404 page | A single ribbon of white paper curving down into soft light | 444 × 555 | 4:5 | Supplied · check rights, **low-res** (crop of `paper-sculpture-flacon.jpeg`, right side, no bottle) | P2 (1600 × 2000) |
-| `public/images/editorial/paper-sculpture.jpg` | **Not used.** Retired because the wide crop read as an empty black frame in every slot | Curving white paper planes against darkness | 1024 × 512 | 2:1 | Supplied · check rights | — |
+| ~~`public/images/editorial/paper-sculpture.jpg`~~ | **Removed.** Retired because the wide crop read as an empty black frame in every slot; recut from the source if needed | Curving white paper planes against darkness | 1024 × 512 | 2:1 | Supplied · check rights | — |
 | `public/images/editorial/volcanic-stone.jpg` | Our Maison hero band | Dark volcanic stone slab on black, very wide strip | 1022 × 204 | 5:1 | Supplied · check rights, **low-res** (crop of `black-stone-flacon.jpeg`) | P2 (2880 × 576) |
 | `public/images/editorial/amber-flacon-travertine.jpg` | Our Maison, "From the archive" | Amber-glass bottle on a travertine block. Shown deliberately as an *archive bottle study*, captioned "Not a current product", because it is not the collection flacon | 1000 × 1250 ✓ | 4:5 | Supplied | — |
 | `public/images/editorial/oud-still-life.jpg` | Noir Absolu gallery | Raw oud, dried petals, amber vial on rough stone | 1600 × 1600 | 1:1 | Temporary · low-res (292 px) | P2 |
@@ -186,15 +186,14 @@ shown full-frame. New studies can be added to the `studies` list in `src/app/our
 
 ## 3. Source photographs
 
-The originals supplied in `public/` were renamed and kept in `design/photography/source/`. Identical copies
-also live in `public/images/source/`, which means they are reachable at public URLs (for example
-`/images/source/oud-atomiser-smoke.jpeg`), although no page links to them.
+The originals supplied in `public/` were renamed and kept in `design/photography/source/`. They are not copied
+into `public/`, so the full frames (some with third-party marks) are never reachable at a public URL.
 
 Several show **visible third-party brand names** (Ramón Bejar "Black
 Stone", Bamford "Woodland Moss", an Aesop-style label, Orto Parisi "Megamare", and faint lettering on the
 paper-sculpture bottle). These were never presented as MAISON NOIR products; only label-free crops are used.
 
-| Original filename (in `public/`) | Renamed to (`design/photography/source/` and `public/images/source/`) | Derived crop used by the site |
+| Original filename (in `public/`) | Renamed to (`design/photography/source/`) | Derived crop used by the site |
 | --- | --- | --- |
 | `32gbShHX60Ig…F_ua.jpeg` | `amber-light-beam-flacon.jpeg` | `editorial/amber-light-refraction.jpg` (lower 40%, no bottle) |
 | `7dF8aWYHRn2C…hf1hI.jpeg` | `green-botanical-flacon.jpeg` | `editorial/wild-botanical.jpg` (botanical only) |
@@ -203,7 +202,7 @@ paper-sculpture bottle). These were never presented as MAISON NOIR products; onl
 | `eFMk9RmpGlQ2…udS.jpeg` | `travertine-shadow-flacon.jpeg` | `editorial/travertine-shadow.jpg` (cap and stone only) |
 | `faWmp4xcLOFm…hJQQ.jpeg` | `oud-atomiser-smoke.jpeg` | `editorial/oud-atomiser-smoke.jpg` (full frame, unbranded) |
 | `GImaC_Bu_dXs…FAO4.jpeg` | `amber-flacon-travertine-plinth.jpeg` | `editorial/amber-flacon-travertine.jpg` (full frame, unbranded) |
-| `gJ2eo-smgQX9…iF59.jpeg` | `paper-sculpture-flacon.jpeg` | `editorial/paper-trail.jpg` (x 580–1024, y 330–885, no bottle); `editorial/paper-sculpture.jpg` (upper half, retired) |
+| `gJ2eo-smgQX9…iF59.jpeg` | `paper-sculpture-flacon.jpeg` | `editorial/paper-trail.jpg` (x 580–1024, y 330–885, no bottle); `editorial/paper-sculpture.jpg` (upper half, retired and removed) |
 | *(pasted in conversation, 750 × 750; 800 × 533; 800 × 800; 572 × 759)* | `ambre-finish-sunlit-stone.png`, `noir-finish-marble.png`, `blanc-finish-frosted.png`, `foret-finish-forest.png` | `finishes/*.jpg` (two with retouched labels, see section 1b) |
 | *(pasted in conversation, 550 × 367)* | `amber-flacon-stone-smoke.png` | `editorial/campaign-flacon-stone.jpg` (full frame, JPEG q92) |
 | `Maison Noir · Design system.png` | moved to `design/figma/maison-noir-design-system.png` | Source of the temporary product crops |

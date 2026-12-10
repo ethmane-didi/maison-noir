@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Field } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 
@@ -14,6 +14,12 @@ export function Newsletter() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string>();
   const [done, setDone] = useState(false);
+  const thanks = useRef<HTMLDivElement>(null);
+
+  // The focused Subscribe button is replaced by the confirmation; keep focus in place.
+  useEffect(() => {
+    if (done) thanks.current?.focus();
+  }, [done]);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -36,7 +42,7 @@ export function Newsletter() {
       </div>
       <div className="lg:col-span-6 lg:col-start-7" aria-live="polite">
         {done ? (
-          <div className="border-l border-taupe pl-5">
+          <div ref={thanks} tabIndex={-1} className="border-l border-taupe pl-5 outline-none">
             <p className="font-display text-[1.5rem] leading-tight">Thank you. Your first letter is on its way.</p>
             <p className="mt-2 text-ui text-ivory/65">
               A demonstration: your address was not sent or stored anywhere.

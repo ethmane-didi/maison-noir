@@ -7,6 +7,9 @@
  * read from here so prices can never drift between views.
  */
 
+/** Every catalogue slug. Typing references with it turns a typo in `related` or the finder into a compile error. */
+export type ProductSlug = "noir-absolu" | "ambre-sacre" | "blanc-silence" | "foret-mystique" | "discovery-set";
+
 export type ScentFamily = "woody" | "amber" | "floral" | "green";
 
 export type Availability = "in_stock" | "low_stock" | "sold_out";
@@ -34,7 +37,7 @@ export type NotePyramid = {
 
 export type Product = {
   id: string;
-  slug: string;
+  slug: ProductSlug;
   name: string;
   kind: "fragrance" | "set";
   concentration: string;
@@ -56,7 +59,7 @@ export type Product = {
   storyImage: ProductImage;
   /** The fragrance's glass finish: one house silhouette, dressed differently for each scent. */
   finish?: Finish;
-  related: string[];
+  related: ProductSlug[];
   /** Used by the fragrance finder to explain a recommendation. */
   character: string;
 };

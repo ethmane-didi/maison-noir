@@ -12,6 +12,8 @@ let locks = 0;
 
 export function setLenis(instance: Lenis | null) {
   lenis = instance;
+  // A new instance (e.g. after a breakpoint or motion-preference change) must respect an open dialog.
+  if (locks > 0) lenis?.stop();
 }
 
 export function getLenis(): Lenis | null {

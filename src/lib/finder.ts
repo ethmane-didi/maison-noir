@@ -1,4 +1,4 @@
-import { FRAGRANCES, getProduct, type Product } from "./products";
+import { FRAGRANCES, getProduct, type Product, type ProductSlug } from "./products";
 
 /**
  * Fragrance consultation. Every answer awards weights to one or more
@@ -7,15 +7,13 @@ import { FRAGRANCES, getProduct, type Product } from "./products";
  * the same recommendation and explanation.
  */
 
-type Slug = "noir-absolu" | "ambre-sacre" | "blanc-silence" | "foret-mystique";
-
 export type FinderOption = {
   id: string;
   label: string;
   detail: string;
   /** Phrase used when explaining the recommendation. */
   reason: string;
-  weights: Partial<Record<Slug, number>>;
+  weights: Partial<Record<ProductSlug, number>>;
 };
 
 export type FinderQuestion = {
@@ -199,11 +197,11 @@ export function recommend(answers: FinderAnswers): FinderResult {
 
   for (const question of FINDER_QUESTIONS) {
     const option = question.options.find((o) => o.id === answers[question.id]);
-    if (option && (option.weights[winner.slug as Slug] ?? 0) > 0) reasons.push(option.reason);
+    if (option && (option.weights[winner.slug] ?? 0) > 0) reasons.push(option.reason);
   }
 
   const maxPossible = FINDER_QUESTIONS.reduce(
-    (sum, q) => sum + Math.max(...q.options.map((o) => o.weights[winner.slug as Slug] ?? 0)),
+    (sum, q) => sum + Math.max(...q.options.map((o) => o.weights[winner.slug] ?? 0)),
     0,
   );
   const affinity = maxPossible ? Math.round((ranked[0].score / maxPossible) * 100) : 0;

@@ -75,7 +75,7 @@ export function SearchOverlay() {
           </button>
         </div>
 
-        <div className="mt-4 flex items-center gap-4 border-b border-noir/40 pb-3 focus-within:border-amber">
+        <div className="mt-4 flex items-center gap-4 border-b border-noir/50 pb-3 focus-within:border-amber">
           <Search aria-hidden="true" size={22} strokeWidth={1} className="shrink-0 text-noir/60" />
           <label htmlFor="site-search" className="sr-only">
             Search by fragrance, scent family, ingredient or note
@@ -95,7 +95,7 @@ export function SearchOverlay() {
             value={query}
             onChange={(e) => update(e.target.value)}
             onKeyDown={onKeyDown}
-            className="font-display min-w-0 flex-1 bg-transparent text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] leading-tight outline-none placeholder:text-noir/30 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="font-display min-w-0 flex-1 bg-transparent text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] leading-tight outline-none placeholder:text-noir/50 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button type="button" onClick={() => update("")} className="link-reveal shrink-0 text-ui">
@@ -165,7 +165,7 @@ export function SearchOverlay() {
             : null}
         </ul>
         {trimmed && results.length > 0 ? (
-          <p className="mt-6 text-fine text-noir/55">Use ↑ ↓ to move through results and Enter to open.</p>
+          <p className="mt-6 text-fine text-noir/65">Use ↑ ↓ to move through results and Enter to open.</p>
         ) : null}
       </div>
     </Sheet>

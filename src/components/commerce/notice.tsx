@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useUi } from "@/stores/ui";
-import { useBag } from "@/stores/bag";
+import { useResolvedBag } from "@/hooks/use-resolved-bag";
 import { getProductById, getSize } from "@/lib/products";
-import { formatPrice, itemCountOf } from "@/lib/pricing";
+import { formatPrice } from "@/lib/pricing";
 import { Button } from "@/components/ui/button";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
@@ -20,9 +20,12 @@ export function Notice() {
   const notice = useUi((s) => s.notice);
   const dismiss = useUi((s) => s.dismissNotice);
   const openPanel = useUi((s) => s.open);
-  const bagCount = useBag((s) => itemCountOf(s.entries));
+  const { count: bagCount } = useResolvedBag();
   const ref = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  // Pausing is tied to one notice: dismissing it under the pointer fires no mouseleave/blur,
+  // so a plain boolean would stay true and freeze every later notice.
+  const [pausedId, setPausedId] = useState<number | null>(null);
+  const paused = notice !== null && pausedId === notice.id;
 
   useEffect(() => {
     if (!notice || paused) return;
@@ -63,10 +66,10 @@ export function Notice() {
             ref={ref}
             key={notice.id}
             className="pointer-events-auto relative bg-stone p-6 text-noir shadow-[0_24px_60px_-30px_rgb(20_20_18/0.45)]"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
+            onMouseEnter={() => setPausedId(notice.id)}
+            onMouseLeave={() => setPausedId(null)}
+            onFocus={() => setPausedId(notice.id)}
+            onBlur={() => setPausedId(null)}
           >
             <button
               type="button"
@@ -86,6 +89,9 @@ export function Notice() {
               <Button
                 className="mt-5 w-full"
                 onClick={() => {
+                  // This button disappears with the notice, so hand focus to the header Bag
+                  // button first: the drawer returns focus there when it closes.
+                  document.querySelector<HTMLElement>("[data-bag-trigger]")?.focus({ preventScroll: true });
                   dismiss();
                   openPanel("bag");
                 }}

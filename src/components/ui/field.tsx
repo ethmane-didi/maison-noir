@@ -30,8 +30,8 @@ export function Field({ label, error, hint, tone = "light", className, id, ...pr
           "h-12 w-full border bg-transparent px-4 text-ui outline-none transition-[border-color,box-shadow] duration-200",
           "focus-visible:outline-none focus:border-amber focus:shadow-[inset_0_0_0_1px_var(--color-amber)]",
           tone === "dark"
-            ? "border-ivory/30 text-ivory placeholder:text-ivory/45"
-            : "border-noir/25 text-noir placeholder:text-amber/70",
+            ? "border-ivory/40 text-ivory placeholder:text-ivory/50"
+            : "border-noir/50 text-noir placeholder:text-amber",
           error && "border-amber shadow-[inset_0_0_0_1px_var(--color-amber)]",
         )}
         {...props}

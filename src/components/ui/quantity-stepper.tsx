@@ -20,7 +20,7 @@ export function QuantityStepper({ value, onChange, label, min = 1, size = "md", 
     <div
       role="group"
       aria-label={label}
-      className={cn("inline-flex items-center border border-noir/25", h, className)}
+      className={cn("inline-flex items-center border border-noir/50", h, className)}
     >
       <button
         type="button"

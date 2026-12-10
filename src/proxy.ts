@@ -13,10 +13,21 @@ const ARTICLE_SLUGS = new Set(ARTICLES.map((a) => a.slug));
 export function proxy(request: NextRequest) {
   const [, section, slug] = request.nextUrl.pathname.split("/");
   const known = section === "products" ? PRODUCT_SLUGS : ARTICLE_SLUGS;
-  if (slug && !known.has(decodeURIComponent(slug))) {
+  if (!slug) return NextResponse.next();
+  const decoded = safeDecode(slug);
+  if (decoded === null || !known.has(decoded)) {
     return NextResponse.rewrite(new URL("/_maison-not-found", request.url), { status: 404 });
   }
   return NextResponse.next();
+}
+
+/** decodeURIComponent throws on malformed escapes such as "%E0%A4%A"; treat those as unknown. */
+function safeDecode(segment: string): string | null {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return null;
+  }
 }
 
 export const config = {

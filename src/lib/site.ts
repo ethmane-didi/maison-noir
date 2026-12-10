@@ -1,3 +1,5 @@
+import { DELIVERY_OPTIONS, FREE_SHIPPING_THRESHOLD, formatPrice, type DeliveryOptionId } from "./pricing";
+
 function resolveSiteUrl(): string {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -29,11 +31,13 @@ export function absoluteUrl(path = "/"): string {
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** Shared customer-care copy (illustrative terms for the demonstration). */
+const deliveryPrice = (id: DeliveryOptionId) => formatPrice(DELIVERY_OPTIONS.find((o) => o.id === id)?.price ?? 0);
+
+/** Shared customer-care copy (illustrative terms for the demonstration). Prices come from the checkout's own options. */
 export const customerCare = {
   delivery: [
-    "Complimentary standard delivery on orders over €150; otherwise €8.",
-    "Express delivery, next working day, €18.",
+    `Complimentary standard delivery on orders over ${formatPrice(FREE_SHIPPING_THRESHOLD)}; otherwise ${deliveryPrice("standard")}.`,
+    `Express delivery, next working day, ${deliveryPrice("express")}.`,
     "Collection from the atelier by appointment, without charge.",
   ],
   returns: [

@@ -29,15 +29,15 @@ export function WishlistButton({ slug, name, variant = "icon", className, tone =
     });
   };
 
-  const label = saved ? `Remove ${name} from wishlist` : `Save ${name} to wishlist`;
-
   if (variant === "text") {
+    const text = saved ? "Saved to wishlist" : "Save to wishlist";
+    // The visible text already states the saved state, so no aria-pressed. The name
+    // starts with that text (WCAG 2.5.3) and adds the product for screen readers.
     return (
       <button
         type="button"
         onClick={onClick}
-        aria-pressed={saved}
-        aria-label={label}
+        aria-label={`${text}: ${name}`}
         className={cn("inline-flex h-12 items-center gap-2.5 text-ui", className)}
       >
         <Heart
@@ -46,7 +46,7 @@ export function WishlistButton({ slug, name, variant = "icon", className, tone =
           strokeWidth={1.25}
           className={cn("transition-[fill,transform] duration-300", saved ? "scale-110 fill-current" : "fill-transparent")}
         />
-        <span className="link-reveal">{saved ? "Saved to wishlist" : "Save to wishlist"}</span>
+        <span className="link-reveal">{text}</span>
       </button>
     );
   }
@@ -56,7 +56,7 @@ export function WishlistButton({ slug, name, variant = "icon", className, tone =
       type="button"
       onClick={onClick}
       aria-pressed={saved}
-      aria-label={label}
+      aria-label={`Save ${name} to wishlist`}
       className={cn(
         "flex h-11 w-11 items-center justify-center transition-colors duration-300",
         tone === "dark" ? "text-ivory" : "text-noir",
